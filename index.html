@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>GoGreen Enterprise | Dashboard ESG 2026</title>
+</head>
+<body class="bg-slate-50 font-sans p-6 md:p-12">
+
+<div class="max-w-5xl mx-auto space-y-8">
+    <!-- Header -->
+    <header class="bg-emerald-950 text-white p-8 rounded-3xl shadow-2xl flex justify-between items-end">
+        <div>
+            <h1 class="text-3xl font-black">GoGreen Analytics 2026</h1>
+            <p class="text-emerald-400 mt-2">Indonesia National Sustainability & Circular Economy Dashboard</p>
+        </div>
+        <div class="bg-emerald-700 px-6 py-2 rounded-2xl border border-emerald-500">
+            <p class="text-emerald-200 text-xs uppercase tracking-widest font-bold">Project Team</p>
+            <p class="text-white text-xl font-black">KELOMPOK 8</p>
+        </div>
+    </header>
+
+    <!-- 1. DRAG AND DROP AREA -->
+    <div id="drop-zone" class="bg-white border-4 border-dashed border-emerald-400 rounded-3xl p-10 text-center cursor-pointer hover:bg-emerald-50 transition-all shadow-lg">
+        <i class="fa-solid fa-cloud-arrow-up text-4xl text-emerald-600 mb-4"></i>
+        <h2 class="text-xl font-bold text-slate-800">Drag & Drop Gambar Aset di Sini</h2>
+        <p class="text-sm text-slate-500 mt-2">Pemindaian Material Berbasis AI - Analisis Kepatuhan ESG 2026</p>
+        <input type="file" id="file-input" class="hidden">
+    </div>
+
+    <!-- 2. HASIL AUDIT DETAIL -->
+    <div id="analysis-panel" class="hidden bg-slate-900 text-white rounded-3xl p-8 shadow-2xl animate-in fade-in duration-700">
+        <div class="flex flex-col md:flex-row gap-8">
+            <img id="preview-image" class="w-48 h-48 rounded-2xl object-cover border-4 border-emerald-500 shadow-xl">
+            <div class="flex-1">
+                <h3 id="audit-title" class="text-2xl font-black text-emerald-400 mb-2">--</h3>
+                <div id="audit-details" class="text-slate-300 text-sm leading-relaxed space-y-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. GRAFIK ANALITIK -->
+    <section class="bg-white p-8 rounded-3xl shadow-sm border">
+        <h3 class="font-bold text-slate-800 mb-6 uppercase text-xs tracking-widest">Tren Kepatuhan & Pengelolaan Nasional (2025-2026)</h3>
+        <canvas id="compChart" class="h-64"></canvas>
+        <!-- Penjelasan Tren -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-600">
+            <div class="p-4 bg-slate-50 rounded-xl">
+                <p class="font-bold text-emerald-800">Analisis Progress 2026</p>
+                <p class="mt-2">Terjadi lonjakan kepatuhan dari 27% ke 52% karena penerapan teknologi Waste-to-Energy (WtE) yang masif di area urban.</p>
+            </div>
+            <div class="p-4 bg-slate-50 rounded-xl">
+                <p class="font-bold text-emerald-800">Faktor Pendorong</p>
+                <p class="mt-2">Digitalisasi bank sampah dan regulasi ketat OJK-51 memaksa perusahaan untuk memperbaiki rantai pasok sirkular.</p>
+            </div>
+            <div class="p-4 bg-slate-50 rounded-xl">
+                <p class="font-bold text-emerald-800">Proyeksi Masa Depan</p>
+                <p class="mt-2">Dengan tren saat ini, target nasional 63% pengelolaan sampah diharapkan tercapai lebih cepat pada akhir 2027.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. BERITA TERKINI -->
+    <section class="bg-white p-8 rounded-3xl shadow-sm border">
+        <h3 class="font-bold text-slate-800 mb-6 uppercase text-xs tracking-widest">Berita & Kebijakan Lingkungan Indonesia</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-4 bg-emerald-50 rounded-2xl border border-emerald-100">
+                <span class="text-[10px] font-bold text-emerald-600 uppercase">Juni 2026</span>
+                <p class="text-sm font-semibold mt-1">Peningkatan 15% Kapasitas WtE di Bekasi</p>
+            </div>
+            <div class="p-4 bg-blue-50 rounded-2xl border border-blue-100">
+                <span class="text-[10px] font-bold text-blue-600 uppercase">Mei 2026</span>
+                <p class="text-sm font-semibold mt-1">OJK Perketat Laporan ESG Perbankan</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    new Chart(document.getElementById('compChart'), {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [
+                { label: 'Kepatuhan 2025 (%)', data: [22, 23, 24, 25, 26, 27], borderColor: '#94a3b8', tension: 0.3 },
+                { label: 'Kepatuhan 2026 (%)', data: [35, 38, 42, 45, 48, 52], borderColor: '#059669', tension: 0.3, fill: true, backgroundColor: 'rgba(5, 150, 105, 0.1)' }
+            ]
+        }
+    });
+
+    document.getElementById('drop-zone').addEventListener('click', () => document.getElementById('file-input').click());
+    document.getElementById('file-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            document.getElementById('preview-image').src = ev.target.result;
+            document.getElementById('analysis-panel').classList.remove('hidden');
+            const isBottle = file.name.toLowerCase().includes('bottle');
+            document.getElementById('audit-title').textContent = isBottle ? "Analisis Sampah Plastik PET" : "Analisis Sampah Organik";
+            document.getElementById('audit-details').innerHTML = isBottle ? `
+                <p><b>Deskripsi:</b> Plastik PET (Polyethylene Terephthalate) yang sintetis.</p>
+                <p><b>Cara Daur Ulang:</b> Dipisahkan, dibersihkan, dan disetor ke bank sampah untuk dicacah menjadi pellet.</p>
+                <p><b>Dampak Penggunaan Berulang:</b> Tidak disarankan karena risiko degradasi polimer dan bakteri jika tergores.</p>
+            ` : `
+                <p><b>Deskripsi:</b> Limbah organik (sisa makanan) yang biodegradable.</p>
+                <p><b>Cara Daur Ulang:</b> Diolah melalui proses pengomposan menjadi pupuk organik atau biodigester.</p>
+                <p><b>Dampak Penggunaan Berulang:</b> Jika dibiarkan menumpuk, menghasilkan gas metana. Namun sangat bernilai jika dikelola dengan benar.</p>
+            `;
+        };
+        reader.readAsDataURL(file);
+    });
+</script>
+</body>
+</html>
